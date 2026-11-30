@@ -15,12 +15,12 @@ jobs:
       - name: Extract project
         run: unzip -q github/workflows/SpanishPocketTranslator-AndroidStudio.zip
 
-      - name: Inspect ML Kit dependencies
+      - name: Check resolved ML Kit dependencies
         run: |
-          echo "=== GRADLE FILES ==="
-          find . -path '*/app/build.gradle*' -o -path '*/app/build.gradle.kts'
-          echo "=== ML KIT DEPENDENCIES ==="
-          grep -R -n 'mlkit' . --include='build.gradle' --include='build.gradle.kts' || true
+          echo "=== ML KIT COMMON ==="
+          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:common --configuration debugCompileClasspath || true
+          echo "=== ML KIT TRANSLATE ==="
+          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:translate --configuration debugCompileClasspath || true
           
       - name: Configure Java 17 compatibility
         run: |

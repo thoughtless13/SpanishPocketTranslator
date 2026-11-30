@@ -44,7 +44,7 @@ jobs:
           "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Build APK
-        run: gradle --no-daemon -I java17.init.gradle -p SpanishPocketTranslator :app:assembleDebug
+        run: gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:assembleDebug
 
       - name: Save APK
         uses: actions/upload-artifact@v4

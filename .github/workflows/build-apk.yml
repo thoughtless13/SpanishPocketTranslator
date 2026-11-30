@@ -46,15 +46,12 @@ jobs:
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Inspect Android and ML Kit configuration
+      - name: Inspect Kotlin source
         run: |
-          echo "=== SDK CONFIGURATION ==="
-          grep -R -n -E 'buildToolsVersion|compileSdk|minSdk|targetSdk' SpanishPocketTranslator --include='*.gradle' --include='*.gradle.kts' || true
-          echo "=== ML KIT COMMON ==="
-          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:common --configuration debugCompileClasspath || true
-          echo "=== ML KIT TRANSLATE ==="
-          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:translate --configuration debugCompileClasspath || true
-
+          FILE=$(find . -name MainActivity.kt | head -n 1)
+          echo "=== MAINACTIVITY LINES 1-110 ==="
+          nl -ba "$FILE" | sed -n '1,110p'
+          
       - name: Build APK
         run: gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:assembleDebug
 

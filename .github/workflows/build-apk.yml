@@ -15,13 +15,6 @@ jobs:
       - name: Extract project
         run: unzip -q github/workflows/SpanishPocketTranslator-AndroidStudio.zip
 
-      - name: Check resolved ML Kit dependencies
-        run: |
-          echo "=== ML KIT COMMON ==="
-          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:common --configuration debugCompileClasspath || true
-          echo "=== ML KIT TRANSLATE ==="
-          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:translate --configuration debugCompileClasspath || true
-          
       - name: Configure Java 17 compatibility
         run: |
           cat > java17.init.gradle <<'EOF'
@@ -35,6 +28,13 @@ jobs:
           }
           EOF
 
+      - name: Check resolved ML Kit dependencies
+        run: |
+          echo "=== ML KIT COMMON ==="
+          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:common --configuration debugCompileClasspath || true
+          echo "=== ML KIT TRANSLATE ==="
+          gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:dependencyInsight --dependency com.google.mlkit:translate --configuration debugCompileClasspath || true
+          
       - name: Set up Java
         uses: actions/setup-java@v4
         with:

@@ -14,7 +14,14 @@ jobs:
 
       - name: Extract project
         run: unzip -q github/workflows/SpanishPocketTranslator-AndroidStudio.zip
-              
+
+      - name: Fix missing ML Kit import
+        run: |
+          FILE="SpanishPocketTranslator/app/src/main/java/com/example/spanishpockettranslator/MainActivity.kt"
+          sed -i '/^package /a\
+
+          import com.google.mlkit.common.model.DownloadConditions' "$FILE"
+          
       - name: Configure Java 17 compatibility
         run: |
           cat > java17.init.gradle <<'EOF'

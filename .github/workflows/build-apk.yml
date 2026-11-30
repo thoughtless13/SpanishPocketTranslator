@@ -15,11 +15,12 @@ jobs:
       - name: Extract project
         run: unzip -q github/workflows/SpanishPocketTranslator-AndroidStudio.zip
 
-      - name: Add ML Kit import
+      - name: Inspect ML Kit dependencies
         run: |
-          FILE=$(find . -name MainActivity.kt | head -n 1)
-          sed -i '1a import com.google.mlkit.common.model.DownloadConditions' "$FILE"
-          head -n 20 "$FILE"
+          echo "=== GRADLE FILES ==="
+          find . -path '*/app/build.gradle*' -o -path '*/app/build.gradle.kts'
+          echo "=== ML KIT DEPENDENCIES ==="
+          grep -R -n 'mlkit' . --include='build.gradle' --include='build.gradle.kts' || true
           
       - name: Configure Java 17 compatibility
         run: |

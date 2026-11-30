@@ -14,6 +14,12 @@ jobs:
 
       - name: Extract project
         run: unzip -q github/workflows/SpanishPocketTranslator-AndroidStudio.zip
+        
+      - name: Fix Java compatibility
+        run: |
+          FILE=$(find . -path '*/app/build.gradle' -o -path '*/app/build.gradle.kts' | head -n 1)
+          echo "Found build file: $FILE"
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$FILE"
 
       - name: Set up Java
         uses: actions/setup-java@v4

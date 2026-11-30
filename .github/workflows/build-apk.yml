@@ -46,11 +46,11 @@ jobs:
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Inspect Kotlin source
+      - name: Fix DownloadConditions import
         run: |
           FILE=$(find . -name MainActivity.kt | head -n 1)
-          echo "=== MAINACTIVITY LINES 1-110 ==="
-          nl -ba "$FILE" | sed -n '1,110p'
+          sed -i 's/com.google.mlkit.nl.translate.DownloadConditions/com.google.mlkit.common.model.DownloadConditions/' "$FILE"
+          grep -n DownloadConditions "$FILE"
           
       - name: Build APK
         run: gradle --no-daemon -I "$GITHUB_WORKSPACE/java17.init.gradle" -p SpanishPocketTranslator :app:assembleDebug

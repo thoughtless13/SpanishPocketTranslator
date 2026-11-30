@@ -15,21 +15,11 @@ jobs:
       - name: Extract project
         run: unzip -q github/workflows/SpanishPocketTranslator-AndroidStudio.zip
 
-      - name: Locate and inspect Kotlin source
+      - name: Add ML Kit import
         run: |
-          echo "=== EXTRACTED FOLDERS ==="
-          find . -name MainActivity.kt -print
-          echo "=== SOURCE FILE CONTENTS ==="
           FILE=$(find . -name MainActivity.kt | head -n 1)
-          if [ -z "$FILE" ]; then
-            echo "MainActivity.kt not found"
-            exit 1
-          fi
-          echo "FOUND: $FILE"
-          echo "=== FIRST 30 LINES ==="
-          head -n 30 "$FILE"
-          echo "=== LAST 20 LINES ==="
-          tail -n 20 "$FILE"
+          sed -i '1a import com.google.mlkit.common.model.DownloadConditions' "$FILE"
+          head -n 20 "$FILE"
           
       - name: Configure Java 17 compatibility
         run: |
